@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Storvix — Run Your Entire Business in One Place</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --blue: #1B6EF5;
+    --blue-light: #EBF2FF;
+    --blue-mid: #C5DAFD;
+    --blue-dark: #0D4DB8;
+    --charcoal: #0E0E0E;
+    --off-white: #FAF9F7;
+    --warm-white: #FFFFFF;
+    --muted: #6B6B6B;
+    --border: rgba(14,14,14,0.10);
+    --border-strong: rgba(14,14,14,0.18);
+    --card-bg: #F5F4F1;
+    --font-display: 'Instrument Serif', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --radius-pill: 100px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--off-white);
+    color: var(--charcoal);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4vw;
+    height: 68px;
+    background: rgba(250,249,247,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 9px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 32px; height: 32px;
+  }
+
+  .logo-wordmark {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 20px;
+    color: var(--charcoal);
+    letter-spacing: -0.3px;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 0;
+    list-style: none;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 7px 16px;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: var(--radius-pill);
+    transition: color .2s, background .2s;
+  }
+
+  .nav-links a:hover { color: var(--charcoal); background: rgba(14,14,14,0.05); }
+
+  .nav-cta {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .btn-ghost {
+    padding: 9px 22px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--charcoal);
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, border-color .2s;
+  }
+
+  .btn-ghost:hover { background: rgba(14,14,14,0.05); }
+
+  .btn-primary {
+    padding: 9px 22px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--blue);
+    border: 1px solid var(--blue);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+  }
+
+  .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 140px 4vw 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 60px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(circle, rgba(27,110,245,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 14px;
+    background: var(--blue-light);
+    border: 1px solid var(--blue-mid);
+    border-radius: var(--radius-pill);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--blue-dark);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp .6s .1s forwards;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    color: var(--charcoal);
+    max-width: 780px;
+    margin: 0 auto 1.5rem;
+    opacity: 0;
+    animation: fadeUp .7s .2s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--blue);
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 19px);
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.65;
+    opacity: 0;
+    animation: fadeUp .7s .3s forwards;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
+    opacity: 0;
+    animation: fadeUp .7s .4s forwards;
+  }
+
+  .btn-hero {
+    padding: 13px 28px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--blue);
+    border: none;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(27,110,245,0.30);
+  }
+
+  .btn-hero:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(27,110,245,0.35); }
+
+  .btn-hero-ghost {
+    padding: 13px 28px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--charcoal);
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s;
+  }
+
+  .btn-hero-ghost:hover { background: rgba(14,14,14,0.05); }
+
+  .hero-note {
+    margin-top: 1rem;
+    font-size: 13px;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp .7s .5s forwards;
+  }
+
+  .hero-mockup {
+    margin: 3rem auto 0;
+    max-width: 1100px;
+    opacity: 0;
+    animation: fadeUp .8s .6s forwards;
+  }
+
+  .mockup-browser {
+    background: var(--warm-white);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px 16px 0 0;
+    overflow: hidden;
+    box-shadow: 0 -4px 60px rgba(14,14,14,0.10), 0 0 0 1px rgba(14,14,14,0.06);
+  }
+
+  .mockup-bar {
+    background: #F0EFEC;
+    padding: 10px 16px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mock-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .mock-dot:nth-child(1) { background: #FF6058; }
+  .mock-dot:nth-child(2) { background: #FFBD2E; }
+  .mock-dot:nth-child(3) { background: #29CA41; }
+
+  .mock-url {
+    flex: 1; max-width: 260px; margin: 0 auto;
+    background: var(--warm-white);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .mockup-body {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    height: 420px;
+    overflow: hidden;
+  }
+
+  .mock-sidebar {
+    background: #F8F7F4;
+    border-right: 1px solid var(--border);
+    padding: 1.25rem 0;
+  }
+
+  .mock-brand {
+    padding: 0 1.25rem 1rem;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: .75rem;
+  }
+
+  .mock-brand-dot {
+    width: 24px; height: 24px; border-radius: 6px;
+    background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .mock-brand-dot svg { width: 12px; height: 12px; }
+
+  .mock-nav-item {
+    display: flex; align-items: center; gap: 9px;
+    padding: 7px 1.25rem;
+    font-size: 12.5px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .mock-nav-item.active {
+    background: var(--blue-light);
+    color: var(--blue-dark);
+    font-weight: 500;
+    border-right: 2px solid var(--blue);
+  }
+
+  .mock-nav-icon {
+    width: 14px; height: 14px; opacity: 0.5;
+    border-radius: 3px; background: currentColor;
+    flex-shrink: 0;
+  }
+
+  .mock-nav-item.active .mock-nav-icon { opacity: 1; }
+
+  .mock-main {
+    padding: 1.25rem 1.5rem;
+    background: var(--warm-white);
+    overflow: hidden;
+  }
+
+  .mock-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .mock-title { font-size: 15px; font-weight: 500; color: var(--charcoal); }
+
+  .mock-btn {
+    font-size: 11px; font-weight: 500; padding: 5px 12px;
+    background: var(--blue); color: #fff;
+    border-radius: var(--radius-pill); border: none;
+  }
+
+  .mock-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  .mock-stat {
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: .75rem;
+  }
+
+  .mock-stat-label { font-size: 10px; color: var(--muted); margin-bottom: 4px; }
+  .mock-stat-val { font-size: 17px; font-weight: 500; color: var(--charcoal); }
+  .mock-stat-sub { font-size: 10px; color: #22C55E; margin-top: 2px; }
+
+  .mock-chart-area {
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    height: 130px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mock-chart-label { font-size: 11px; font-weight: 500; color: var(--charcoal); margin-bottom: .5rem; }
+
+  .mock-bars {
+    display: flex; align-items: flex-end; gap: 6px;
+    height: 80px;
+  }
+
+  .mock-bar {
+    flex: 1; border-radius: 4px 4px 0 0;
+    background: var(--blue-mid);
+    transition: height .3s;
+  }
+
+  .mock-bar.hi { background: var(--blue); }
+
+  .mock-table {
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .mock-table-header {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    padding: 7px 12px;
+    font-size: 10px; font-weight: 500;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    background: #F4F3F0;
+  }
+
+  .mock-table-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    padding: 7px 12px;
+    font-size: 11px;
+    color: var(--charcoal);
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+
+  .mock-table-row:last-child { border-bottom: none; }
+
+  .mock-pill {
+    display: inline-block; padding: 2px 7px;
+    border-radius: var(--radius-pill); font-size: 10px; font-weight: 500;
+  }
+
+  .pill-g { background: #DCFCE7; color: #166534; }
+  .pill-y { background: #FEF9C3; color: #854D0E; }
+  .pill-b { background: var(--blue-light); color: var(--blue-dark); }
+
+  /* ── LOGOS STRIP ── */
+  .logos-strip {
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--warm-white);
+  }
+
+  .logos-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .logos-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: 3rem; flex-wrap: wrap;
+  }
+
+  .logo-placeholder {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    color: #C0BDBA;
+    letter-spacing: -0.3px;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 4vw; }
+
+  .container { max-width: 1280px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4.5vw, 54px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -.5px;
+    color: var(--charcoal);
+    max-width: 580px;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  /* ── FEATURES GRID ── */
+  .features-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 60px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .feat-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color .2s, transform .2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s;
+  }
+
+  .feat-card:hover { border-color: var(--blue-mid); transform: translateY(-3px); }
+  .feat-card:hover::before { transform: scaleX(1); }
+
+  .feat-icon {
+    width: 36px; height: 36px;
+    background: var(--blue-light);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .feat-icon svg { width: 18px; height: 18px; }
+
+  .feat-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: .4rem;
+  }
+
+  .feat-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .feat-tag {
+    display: inline-block;
+    margin-top: .75rem;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+  }
+
+  .tag-ai { background: var(--blue-light); color: var(--blue-dark); }
+  .tag-core { background: #F0EDE9; color: #7A6E64; }
+  .tag-mkt { background: #EDF4ED; color: #3A6B3A; }
+
+  /* ── AI SECTION ── */
+  .ai-section {
+    background: var(--charcoal);
+    color: #fff;
+    border-radius: 24px;
+    padding: 80px 4vw;
+    margin: 0 4vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-section::before {
+    content: '';
+    position: absolute;
+    top: -150px; right: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(27,110,245,0.25) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .ai-section .section-label { color: #6FA3FA; }
+
+  .ai-section .section-title { color: #fff; }
+
+  .ai-section .section-sub { color: rgba(255,255,255,0.55); }
+
+  .ai-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 3rem;
+  }
+
+  .ai-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: background .2s, border-color .2s;
+  }
+
+  .ai-card:hover { background: rgba(255,255,255,0.10); border-color: rgba(27,110,245,0.4); }
+
+  .ai-card-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: .85rem;
+  }
+
+  .ai-card-icon {
+    width: 32px; height: 32px;
+    background: rgba(27,110,245,0.25);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .ai-card-icon svg { width: 16px; height: 16px; }
+
+  .ai-card h3 { font-size: 15px; font-weight: 500; color: #fff; }
+
+  .ai-card p { font-size: 13.5px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  .ai-prompt-demo {
+    margin-top: 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-sm);
+    padding: .75rem 1rem;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.4);
+    font-style: italic;
+  }
+
+  .ai-prompt-demo span { color: rgba(27,110,245,0.9); font-style: normal; }
+
+  /* ── PRICING ── */
+  .pricing-section { background: var(--warm-white); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-top: 3rem;
+  }
+
+  .price-card {
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.25rem;
+    position: relative;
+    transition: border-color .2s, transform .2s;
+  }
+
+  .price-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+
+  .price-card.featured {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+
+  .price-card.featured:hover { border-color: var(--blue-dark); }
+
+  .plan-name {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: .75rem;
+  }
+
+  .price-card.featured .plan-name { color: rgba(255,255,255,0.65); }
+
+  .plan-price {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1;
+    margin-bottom: .25rem;
+  }
+
+  .price-card.featured .plan-price { color: #fff; }
+
+  .plan-period {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .price-card.featured .plan-period { color: rgba(255,255,255,0.55); }
+
+  .plan-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .plan-features li {
+    display: flex; align-items: flex-start; gap: 7px;
+    font-size: 12.5px;
+    color: var(--charcoal);
+    line-height: 1.4;
+  }
+
+  .price-card.featured .plan-features li { color: rgba(255,255,255,0.85); }
+
+  .check {
+    width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px;
+  }
+
+  .plan-btn {
+    display: block;
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 9px 0;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--charcoal);
+  }
+
+  .plan-btn:hover { background: rgba(14,14,14,0.06); }
+
+  .price-card.featured .plan-btn {
+    background: #fff;
+    border-color: #fff;
+    color: var(--blue-dark);
+  }
+
+  .price-card.featured .plan-btn:hover { background: rgba(255,255,255,0.88); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 3rem;
+  }
+
+  .testimonial {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  .testimonial-text {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-style: italic;
+    color: var(--charcoal);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .testimonial-author {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .author-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--blue-dark);
+    background: var(--blue-light);
+    flex-shrink: 0;
+  }
+
+  .author-name { font-size: 13.5px; font-weight: 500; color: var(--charcoal); }
+  .author-biz { font-size: 12px; color: var(--muted); }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: var(--blue-light);
+    border: 1px solid var(--blue-mid);
+    border-radius: 24px;
+    padding: 80px 60px;
+    margin: 0 4vw 100px;
+    text-align: center;
+  }
+
+  .cta-banner .section-title { margin: 0 auto 1rem; text-align: center; }
+  .cta-banner .section-sub { margin: 0 auto 2rem; text-align: center; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 4vw;
+    background: var(--off-white);
+  }
+
+  .footer-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .footer-brand p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: .75rem;
+    max-width: 240px;
+  }
+
+  .footer-col h4 {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    margin-bottom: .85rem;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+
+  .footer-col a {
+    font-size: 13.5px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s;
+  }
+
+  .footer-col a:hover { color: var(--charcoal); }
+
+  .footer-bottom {
+    max-width: 1280px; margin: 2.5rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .features-intro { grid-template-columns: 1fr; gap: 2rem; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+    .ai-cards { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .ai-section { padding: 50px 5vw; margin: 0 4vw; }
+    .ai-inner { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+    nav .nav-links { display: none; }
+    section { padding: 70px 5vw; }
+  }
+
+  @media (max-width: 600px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .cta-banner { padding: 50px 6vw; margin: 0 4vw 60px; }
+    .ai-section { border-radius: 16px; padding: 40px 5vw; margin: 0 3vw; }
+    .ai-inner { grid-template-columns: 1fr !important; gap: 2rem !important; }
+    section { padding: 60px 5vw; }
+    nav { padding: 0 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="Storvix-main.png" width="32px"/>
+      <rect width="32" height="32" rx="6" fill="#1B6EF5" opacity="0.1"/>
+      <path d="M6 6 L14 16 L6 26 L10 26 L16 18.5 L22 26 L26 26 L18 16 L26 6 L22 6 L16 13.5 L10 6 Z" fill="#1B6EF5"/>
+    </svg>
+    <span class="logo-wordmark">Storvix</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#ai">AI Tools</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#" class="btn-ghost">Log in</a>
+    <a href="#" class="btn-primary">Get started free</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    AI-powered business platform · Now live
+  </div>
+  <h1>Run your entire<br/>business <em>smarter</em></h1>
+  <p class="hero-sub">Storvix gives every business owner a storefront, an inventory system, a marketing team, and an AI advisor — all in one place.</p>
+  <div class="hero-actions">
+    <a href="#" class="btn-hero">Start for free</a>
+    <a href="#features" class="btn-hero-ghost">See what's included</a>
+  </div>
+  <p class="hero-note">No credit card required &nbsp;·&nbsp; Free plan always available</p>
+
+  <div class="hero-mockup">
+    <div class="mockup-browser">
+      <div class="mockup-bar">
+        <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+        <span class="mock-url">app.storvix.com/dashboard</span>
+      </div>
+      <div class="mockup-body">
+        <div class="mock-sidebar">
+          <div class="mock-brand">
+            <div class="mock-brand-dot">
+              <svg viewBox="0 0 14 14" fill="none"><path d="M2 2L6 7L2 12L4 12L7 8.5L10 12L12 12L8 7L12 2L10 2L7 5.5L4 2Z" fill="white"/></svg>
+            </div>
+            Storvix
+          </div>
+          <div class="mock-nav-item active"><span class="mock-nav-icon"></span>Dashboard</div>
+          <div class="mock-nav-item"><span class="mock-nav-icon"></span>Store</div>
+          <div class="mock-nav-item"><span class="mock-nav-icon"></span>Inventory</div>
+          <div class="mock-nav-item"><span class="mock-nav-icon"></span>Sales</div>
+          <div class="mock-nav-item"><span class="mock-nav-icon"></span>Customers</div>
+          <div class="mock-nav-item"><span class="mock-nav-icon"></span>Marketing</div>
+          <div class="mock-nav-item"><span class="mock-nav-icon"></span>AI Tools</div>
+          <div class="mock-nav-item"><span class="mock-nav-icon"></span>Analytics</div>
+        </div>
+        <div class="mock-main">
+          <div class="mock-header">
+            <span class="mock-title">Good morning, Amaka 👋</span>
+            <button class="mock-btn">+ New Sale</button>
+          </div>
+          <div class="mock-stats">
+            <div class="mock-stat">
+              <div class="mock-stat-label">Revenue today</div>
+              <div class="mock-stat-val">₦84,200</div>
+              <div class="mock-stat-sub">↑ 12% vs yesterday</div>
+            </div>
+            <div class="mock-stat">
+              <div class="mock-stat-label">Orders</div>
+              <div class="mock-stat-val">34</div>
+              <div class="mock-stat-sub">↑ 8% this week</div>
+            </div>
+            <div class="mock-stat">
+              <div class="mock-stat-label">Low stock items</div>
+              <div class="mock-stat-val">3</div>
+              <div class="mock-stat-sub" style="color:#F59E0B">⚠ Action needed</div>
+            </div>
+            <div class="mock-stat">
+              <div class="mock-stat-label">Active customers</div>
+              <div class="mock-stat-val">218</div>
+              <div class="mock-stat-sub">↑ 5 new today</div>
+            </div>
+          </div>
+          <div class="mock-chart-area">
+            <div class="mock-chart-label">Revenue this week</div>
+            <div class="mock-bars">
+              <div class="mock-bar" style="height:40%"></div>
+              <div class="mock-bar" style="height:55%"></div>
+              <div class="mock-bar" style="height:48%"></div>
+              <div class="mock-bar" style="height:70%"></div>
+              <div class="mock-bar hi" style="height:85%"></div>
+              <div class="mock-bar" style="height:60%"></div>
+              <div class="mock-bar hi" style="height:95%"></div>
+            </div>
+          </div>
+          <div class="mock-table">
+            <div class="mock-table-header">
+              <span>Product</span><span>Sales</span><span>Revenue</span><span>Status</span>
+            </div>
+            <div class="mock-table-row">
+              <span>Ankara Print Dress</span><span>14</span><span>₦42,000</span><span><span class="mock-pill pill-g">In stock</span></span>
+            </div>
+            <div class="mock-table-row">
+              <span>Adire Fabric (5m)</span><span>8</span><span>₦24,000</span><span><span class="mock-pill pill-y">Low stock</span></span>
+            </div>
+            <div class="mock-table-row">
+              <span>Beaded Necklace Set</span><span>12</span><span>₦18,000</span><span><span class="mock-pill pill-g">In stock</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<div class="logos-strip">
+  <p class="logos-label">Trusted by businesses across Nigeria and beyond</p>
+  <div class="logos-row">
+    <span class="logo-placeholder">Konga Sellers</span>
+    <span class="logo-placeholder">Lagos Fashion Week</span>
+    <span class="logo-placeholder">Decor by KB</span>
+    <span class="logo-placeholder">NaijaGrocers</span>
+    <span class="logo-placeholder">SwiftTailor</span>
+    <span class="logo-placeholder">Afrobeats Merch</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="features-intro reveal">
+      <div>
+        <p class="section-label">Core platform</p>
+        <h2 class="section-title">Everything your business needs, nothing it doesn't</h2>
+      </div>
+      <div>
+        <p class="section-sub">From your first sale to your hundredth employee — Storvix scales with you. Nine core tools, one login, zero switching.</p>
+      </div>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1B6EF5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+        </div>
+        <h3>eCommerce website builder</h3>
+        <p>Launch a professional online store in minutes. Custom domain, mobile-ready, Paystack checkout built in.</p>
+        <span class="feat-tag tag-core">Core</span>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1B6EF5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+          </svg>
+        </div>
+        <h3>Inventory management</h3>
+        <p>Track stock in real time across multiple locations. Set low-stock alerts and never oversell again.</p>
+        <span class="feat-tag tag-core">Core</span>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1B6EF5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <h3>Sales & invoicing</h3>
+        <p>Create invoices, record sales, and export PDF receipts. Your accountant will love you.</p>
+        <span class="feat-tag tag-core">Core</span>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1B6EF5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>
+          </svg>
+        </div>
+        <h3>Payments</h3>
+        <p>Accept card, bank transfer, USSD and mobile money via Paystack. Split payments and track every naira.</p>
+        <span class="feat-tag tag-core">Core</span>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1B6EF5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+        </div>
+        <h3>Analytics</h3>
+        <p>Revenue trends, best sellers, customer acquisition — all in a single dashboard you'll actually understand.</p>
+        <span class="feat-tag tag-core">Core</span>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1B6EF5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 2H7a5 5 0 0 0-5 5v10a5 5 0 0 0 5 5h10a5 5 0 0 0 5-5V7a5 5 0 0 0-5-5z"/><circle cx="12" cy="12" r="3"/><circle cx="17.5" cy="6.5" r="1" fill="#1B6EF5"/>
+          </svg>
+        </div>
+        <h3>Social media integration</h3>
+        <p>Connect Facebook, Instagram, and TikTok. Schedule posts, track engagement, and run ads — all from Storvix.</p>
+        <span class="feat-tag tag-mkt">Marketing</span>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1B6EF5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3>CRM</h3>
+        <p>Know your customers. Purchase history, contact details, notes — so every interaction feels personal.</p>
+        <span class="feat-tag tag-core">Core</span>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1B6EF5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <h3>Multi-location & staff</h3>
+        <p>Manage branches, assign roles, control what each staff member can see and do.</p>
+        <span class="feat-tag tag-core">Core</span>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1B6EF5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <h3>Marketing campaigns</h3>
+        <p>Send SMS blasts, email campaigns, and run Meta Ads — with commission tracking built in.</p>
+        <span class="feat-tag tag-mkt">Marketing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI SECTION -->
+<div id="ai">
+  <div class="ai-section">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1280px;margin:0 auto;" class="ai-inner">
+      <div class="reveal">
+        <p class="section-label">AI-powered</p>
+        <h2 class="section-title" style="color:#fff;max-width:none">Your business,<br/>with an AI brain</h2>
+        <p class="section-sub">Storvix feeds on your business data — industry, sales volume, goals, pain points — to give advice that's actually relevant to <em>your</em> situation.</p>
+      </div>
+      <div class="ai-cards reveal">
+        <div class="ai-card">
+          <div class="ai-card-header">
+            <div class="ai-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6FA3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <h3>AI website builder</h3>
+          </div>
+          <p>Describe your business. Get a full storefront in seconds.</p>
+          <div class="ai-prompt-demo">"Build a store for my <span>Lagos fashion brand</span> with a bold, minimal look"</div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-header">
+            <div class="ai-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6FA3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+              </svg>
+            </div>
+            <h3>AI analytics interpreter</h3>
+          </div>
+          <p>Plain-English summaries of your numbers. No spreadsheet degree needed.</p>
+          <div class="ai-prompt-demo">"<span>Your revenue dropped 18% this week</span> — your top seller ran out of stock on Tuesday"</div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-header">
+            <div class="ai-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6FA3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3>AI business consultant</h3>
+          </div>
+          <p>Data-driven advice tailored to your business type, size, and goals.</p>
+          <div class="ai-prompt-demo">"You should <span>restock Ankara prints</span> before the festive season — they drove 43% of last December's sales"</div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-header">
+            <div class="ai-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6FA3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+            </div>
+            <h3>AI content writer</h3>
+          </h3>
+          <p>Product captions, hashtags, promo copies — bulk-generated for your brand voice.</p>
+          <div class="ai-prompt-demo">"Write <span>10 Instagram captions</span> for my new summer collection drop"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:0">
+      <p class="section-label" style="text-align:center">Business stories</p>
+      <h2 class="section-title" style="margin:0 auto 1rem;text-align:center;max-width:480px">Real businesses, real results</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial reveal">
+        <p class="testimonial-text">"Before Storvix I was tracking sales in a notebook. Now I see everything in real time and the AI tells me what to reorder before I run out."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AO</div>
+          <div>
+            <div class="author-name">Amaka Obi</div>
+            <div class="author-biz">Fashion retailer · Lagos</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <p class="testimonial-text">"I built my online store in one afternoon. My customers can pay by transfer or card and I get notified immediately. Game changer for my catering business."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">KA</div>
+          <div>
+            <div class="author-name">Kingsley Ade</div>
+            <div class="author-biz">Catering & events · Abuja</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <p class="testimonial-text">"The AI content writer saves me hours every week. It writes Instagram posts that sound exactly like me — just faster and with better hashtags."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">ZM</div>
+          <div>
+            <div class="author-name">Zainab Musa</div>
+            <div class="author-biz">Beauty brand · Kano</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <p class="section-label" style="text-align:center">Pricing</p>
+      <h2 class="section-title" style="margin:0 auto 1rem;text-align:center;max-width:480px">Grow at your own pace</h2>
+      <p class="section-sub" style="margin:0 auto 0;text-align:center">Start free. Upgrade when you're ready. No hidden fees.</p>
+    </div>
+    <div class="pricing-grid reveal">
+      <div class="price-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">₦0</div>
+        <div class="plan-period">forever</div>
+        <ul class="plan-features">
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#C0BDBA" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#C0BDBA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Basic storefront</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#C0BDBA" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#C0BDBA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>50 products</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#C0BDBA" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#C0BDBA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Basic analytics</li>
+        </ul>
+        <a href="#" class="plan-btn">Get started</a>
+      </div>
+      <div class="price-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">₦5k</div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-features">
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#1B6EF5" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#1B6EF5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>500 products</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#1B6EF5" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#1B6EF5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Invoicing + payments</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#1B6EF5" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#1B6EF5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>3 AI credits/day</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#1B6EF5" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#1B6EF5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>1 staff member</li>
+        </ul>
+        <a href="#" class="plan-btn">Start free trial</a>
+      </div>
+      <div class="price-card featured">
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">₦10k</div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-features">
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited products</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>All AI tools</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Social media scheduler</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Meta Ads management</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>5 staff members</li>
+        </ul>
+        <a href="#" class="plan-btn">Start free trial</a>
+      </div>
+      <div class="price-card">
+        <div class="plan-name">Growth</div>
+        <div class="plan-price">₦250k</div>
+        <div class="plan-period">per year · save 2 months</div>
+        <ul class="plan-features">
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#1B6EF5" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#1B6EF5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Pro</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#1B6EF5" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#1B6EF5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Multi-location</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#1B6EF5" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#1B6EF5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>20 staff members</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#1B6EF5" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#1B6EF5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Priority support</li>
+        </ul>
+        <a href="#" class="plan-btn">Get Growth</a>
+      </div>
+      <div class="price-card">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price" style="font-size:22px;padding-top:6px">Custom</div>
+        <div class="plan-period">tailored pricing</div>
+        <ul class="plan-features">
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#1B6EF5" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#1B6EF5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Custom integrations</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#1B6EF5" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#1B6EF5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Dedicated manager</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#1B6EF5" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#1B6EF5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>SLA guarantee</li>
+          <li><svg class="check" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#1B6EF5" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#1B6EF5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited everything</li>
+        </ul>
+        <a href="#" class="plan-btn">Contact sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner reveal">
+  <p class="section-label" style="text-align:center">Get started today</p>
+  <h2 class="section-title">Your business deserves<br/>better tools</h2>
+  <p class="section-sub">Join thousands of business owners who run smarter with Storvix. Free forever — no credit card needed.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:2rem">
+    <a href="#" class="btn-hero">Create your free account</a>
+    <a href="#" class="btn-hero-ghost" style="border-color:rgba(27,110,245,0.3)">Talk to us</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="display:inline-flex">
+        <img src="Storvix-main.png" width="32px"/>
+          <rect width="32" height="32" rx="6" fill="#1B6EF5" opacity="0.1"/>
+          <path d="M6 6 L14 16 L6 26 L10 26 L16 18.5 L22 26 L26 26 L18 16 L26 6 L22 6 L16 13.5 L10 6 Z" fill="#1B6EF5"/>
+        </svg>
+        <span class="logo-wordmark">Storvix</span>
+      </a>
+      <p>Run your entire business smarter. eCommerce, inventory, payments, AI — all in one place.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">AI tools</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Changelog</a></li>
+        <li><a href="#">Roadmap</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy policy</a></li>
+        <li><a href="#">Terms of service</a></li>
+        <li><a href="#">Cookie policy</a></li>
+        <li><a href="#">Security</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Storvix. All rights reserved.</span>
+    <span>Made for African business owners, built for the world.</span>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 20) {
+      nav.style.boxShadow = '0 1px 0 rgba(14,14,14,0.08)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+</script>
+</body>
+</html>
